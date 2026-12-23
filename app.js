@@ -83,7 +83,7 @@ const card = (i, picking) => `<div class="card ${picking && pick.has(i.id)?'pick
   : `<button data-a="edit" data-id="${i.id}">Edit</button><button data-a="del" data-id="${i.id}">Delete</button>`}</div></div>`;
 const collage = ids => `<div class="collage">${items.filter(i => ids.includes(i.id)).map(i => `<img src="${i.url}" alt="${esc(i.name)}">`).join('')}</div>`;
 const saved = (list = outfits) => list.length ? `<div class="grid">${list.map(o => `<div class="card">${collage(o.item_ids)}<div>${esc(o.name)}</div><small>${esc(o.category || 'Other')}</small>
-  <div class="row"><button data-a="oedit" data-id="${o.id}">Edit</button><button data-a="odel" data-id="${o.id}">Delete</button></div></div>`).join('')}</div>` : '<p>No outfits found. Tap + in the Outfits tab to make one.</p>';
+  <div class="row"><button data-a="oedit" data-id="${o.id}">Edit</button><button data-a="odel" data-id="${o.id}">Delete</button></div></div>`).join('')}</div>` : '<p>No outfits found. Tap + to add one.</p>';
 
 function render() {
   $('#addBtn').hidden = false;
@@ -91,9 +91,9 @@ function render() {
   let h;
   if (view === 'Dashboard') h = `<h2>${items.length} clothes, ${outfits.length} outfits</h2>
     <div class="row">${allCats().map(c => `<span class="card">${esc(c)}: <b>${items.filter(i => i.category===c).length}</b></span>`).join('')}</div>
-    <h3>Recently added clothes</h3><div class="grid one-row">${items.slice(0,8).map(i => card(i)).join('') || '<p>Add your first cloth to start.</p>'}</div>
-    <h3>Recently added outfits</h3>${outfits.length ? `<div class="grid one-row">${outfits.slice(0,8).map(o => `<div class="card">${collage(o.item_ids)}<div>${esc(o.name)}</div><small>${esc(o.category || 'Other')}</small><div class="row"><button data-a="oedit" data-id="${o.id}">Edit</button><button data-a="odel" data-id="${o.id}">Delete</button></div></div>`).join('')}</div>` : '<p>No outfits found. Tap + in the Outfits tab to make one.</p>'}`;
-  else if (view === 'Clothes') h = `<div class="row"><input id="q" placeholder="Search by name" value="${esc(query)}"><select id="cat"><option value="">Filter</option>${opts(cat)}</select><button class="primary" data-a="add" aria-label="Add cloth">+</button></div><div class="grid" id="list"></div>`;
+    <h3>Recently added clothes</h3>${items.length ? `<div class="grid one-row">${items.slice(0,8).map(i => card(i)).join('')}</div>` : '<p>No clothes found.</p>'}
+    <h3>Recently added outfits</h3>${outfits.length ? `<div class="grid one-row">${outfits.slice(0,8).map(o => `<div class="card">${collage(o.item_ids)}<div>${esc(o.name)}</div><small>${esc(o.category || 'Other')}</small><div class="row"><button data-a="oedit" data-id="${o.id}">Edit</button><button data-a="odel" data-id="${o.id}">Delete</button></div></div>`).join('')}</div>` : '<p>No outfits found.</p>'}`;
+  else if (view === 'Clothes') h = `<div class="row"><input id="q" placeholder="Search by name" value="${esc(query)}"><select id="cat"><option value="">Filter</option>${opts(cat)}</select><button class="primary" data-a="add" aria-label="Add cloth">+</button></div><div id="list"></div>`;
   else h = `<div class="row"><input id="oq" placeholder="Search by name" value="${esc(oquery)}"><select id="ocat"><option value="">Filter</option>${oOpts(ocat)}</select><button class="primary" data-a="onew" aria-label="New outfit">+</button></div><div id="olist"></div>`;
   $('#app').innerHTML = h;
   if (view === 'Dashboard') trimRows();
@@ -126,7 +126,8 @@ function builder(o) {
 }
 function preview() { $('#opre').innerHTML = pick.size ? collage([...pick]) : '<small>Pick clothes below to build your collage.</small>'; }
 function filter() {
-  $('#list').innerHTML = items.filter(i => (!cat || i.category===cat) && i.name.toLowerCase().includes(query.toLowerCase())).map(i => card(i)).join('') || '<p>No clothes found.</p>';
+  const list = items.filter(i => (!cat || i.category===cat) && i.name.toLowerCase().includes(query.toLowerCase()));
+  $('#list').innerHTML = list.length ? `<div class="grid">${list.map(i => card(i)).join('')}</div>` : '<p>No cloths found. Tap + to add one.</p>';
 }
 let source, cropper;
 let clip, run = 0;
