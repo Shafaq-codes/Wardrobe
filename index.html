@@ -1,33 +1,8 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>My Wardrobe — Digital Closet</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
-</head>
-<body>
-  <header class="topbar">
-    <div class="brand">
-      <span class="brand-icon" aria-hidden="true">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7l7 4.2a1.5 1.5 0 0 1-.77 2.8H4.77A1.5 1.5 0 0 1 4 11.2L11 7V5.73A2 2 0 0 1 12 2Z"/><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"/></svg>
-      </span>
-      <span class="brand-name">My Wardrobe</span>
-    </div>
-    <nav id="nav" class="desktop-nav"></nav>
-  </header>
-
-  <main id="app"></main>
-
-  <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile Navigation"></nav>
-
-  <dialog id="dlg"></dialog>
-  <dialog id="lightbox" class="lightbox"></dialog>
-  <div id="msg" role="status" aria-live="polite"></div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Wardrobe</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" rel="stylesheet">
+<link href="style.css" rel="stylesheet"></head><body>
+<header><span class="row"><b>My Wardrobe</b><details id="addBtn"><summary>+ Cloth/Outfit</summary><div><button data-a="add">Cloth</button><button data-a="onew">Outfit</button></div></details></span><nav id="nav"></nav></header><main id="app"></main>
+<dialog id="dlg"></dialog><p id="msg" role="status"></p>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+<script src="app.js"></script></body></html>
